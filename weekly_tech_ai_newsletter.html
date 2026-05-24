@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📰 Resumen Tech & AI — Semana del 18–24 Mayo 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg: #0f0f11;
+      --surface: #18181b;
+      --surface2: #1f1f23;
+      --border: #2a2a30;
+      --accent: #7c6af7;
+      --accent2: #38bdf8;
+      --green: #34d399;
+      --orange: #fb923c;
+      --red: #f87171;
+      --text: #e4e4e7;
+      --muted: #71717a;
+      --label: #a1a1aa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 40px;
+    }
+
+    .header-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .header-meta {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-meta span {
+      display: inline-block;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 10px;
+      margin-right: 8px;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--label);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 3px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .section-block {
+      margin-bottom: 48px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: #3a3a44;
+    }
+
+    .card.top {
+      border-color: #4a3fa0;
+      background: linear-gradient(135deg, #1a1830 0%, #18181b 100%);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #5b4fe8, #7c6af7);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--label);
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .card a {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent2);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    .card a::after {
+      content: '↗';
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    /* ── DEEP DIVE ── */
+    .deep-dive {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .deep-dive-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .deep-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .deep-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .deep-icon {
+      font-size: 20px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .deep-content h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .deep-content p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .deep-content a {
+      font-size: 12px;
+      color: var(--accent2);
+      text-decoration: none;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    .deep-content a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer strong {
+      color: var(--label);
+    }
+
+    /* tag colors */
+    .tag-ai    { color: #a78bfa; border-color: #3d2e6e; background: #1e1540; }
+    .tag-biz   { color: #34d399; border-color: #1a4035; background: #0d2622; }
+    .tag-hw    { color: #fb923c; border-color: #4a2610; background: #2a1508; }
+    .tag-paper { color: #38bdf8; border-color: #0f3855; background: #081e30; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-eyebrow">Newsletter Semanal</div>
+      <h1>📰 Tech &amp; AI — Semana del 18–24 Mayo 2026</h1>
+      <div class="header-meta">
+        <span>📅 18 – 24 mayo 2026</span>
+        <span>🤖 IA &amp; Software · Negocios · Hardware</span>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 1: IA & SOFTWARE -->
+    <section class="section-block">
+      <div class="section-title">🤖 IA &amp; Software — Modelos, herramientas &amp; frameworks</div>
+
+      <!-- Card 1 — TOP -->
+      <article class="card top">
+        <div class="card-header">
+          <h3>Google lanza Gemini 3.5 Flash y Antigravity 2.0 en Google I/O 2026</h3>
+          <span class="badge-top">🔥 Top</span>
+        </div>
+        <p>
+          En Google I/O (19–20 mayo), Google presentó <strong>Gemini 3.5 Flash</strong>, su nuevo modelo de frontera que supera a Gemini 3.1 Pro en casi todos los benchmarks y corre 4× más rápido. Junto con él, <strong>Antigravity 2.0</strong> lleva la plataforma de desarrollo a un nuevo nivel: CLI mejorado, <em>Managed Agents</em> que ejecutan código en entornos Linux aislados con una sola llamada a la API, soporte nativo para Android y un nuevo plan AI Ultra a $100/mes. También se propuso <strong>WebMCP</strong>, un estándar abierto para exponer herramientas de páginas web a agentes de IA.
+        </p>
+        <div class="card-footer">
+          <span class="card-tag tag-ai">Google I/O · Gemini · Agentic</span>
+          <a href="https://blog.google/innovation-and-ai/technology/ai/google-io-2026-all-our-announcements/" target="_blank">Google Blog</a>
+        </div>
+      </article>
+
+      <!-- Card 2 — TOP -->
+      <article class="card top">
+        <div class="card-header">
+          <h3>Claude Opus 4.7 lidera SWE-Bench con 87.6% y nuevo modo "xhigh"</h3>
+          <span class="badge-top">🔥 Top</span>
+        </div>
+        <p>
+          Anthropic lanzó <strong>Claude Opus 4.7</strong>, que escala a <strong>87.6% en SWE-Bench Verified</strong> (vs 80.8% de Opus 4.6), superando a GPT-5.4 y Gemini 3.1 Pro en tareas reales de ingeniería de software. El modelo introduce un nuevo nivel de esfuerzo <code>xhigh</code>, infiere herramientas implícitamente, verifica sus outputs antes de declararlos completos y tiene memoria persistente entre sesiones agentic. Misma tarifa ($5/$25 por M tokens) que su predecesor.
+        </p>
+        <div class="card-footer">
+          <span class="card-tag tag-ai">Anthropic · LLM · Agentic · Coding</span>
+          <a href="https://www.anthropic.com/news/claude-opus-4-7" target="_blank">Anthropic Blog</a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card">
+        <div class="card-header">
+          <h3>GPT-5.5 Instant es el nuevo default de ChatGPT; SubQ desafía la arquitectura transformer</h3>
+        </div>
+        <p>
+          OpenAI estableció <strong>GPT-5.5 Instant</strong> como modelo por defecto de ChatGPT el 5 de mayo. El mismo día, la startup <strong>Subquadratic</strong> lanzó <em>SubQ 1M-Preview</em> con $29M en seed: el primer LLM comercial <strong>no-transformer</strong>, con contexto de 12M tokens y complejidad sub-cuadrática. Si escala, podría representar un cambio arquitectónico fundamental frente al cuello de botella O(n²) de la atención estándar.
+        </p>
+        <div class="card-footer">
+          <span class="card-tag tag-ai">OpenAI · Architecture · Context</span>
+          <a href="https://llm-stats.com/ai-news" target="_blank">LLM Stats</a>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card">
+        <div class="card-header">
+          <h3>Gemini Omni: el último lanzamiento de frontera de Google (19 mayo)</h3>
+        </div>
+        <p>
+          Junto al I/O, Google también liberó <strong>Gemini Omni</strong>, su modelo multimodal más reciente de la familia 3.x. Se suma a Gemini 3.1 Flash Lite (8 mayo) para cubrir el espectro velocidad/costo. El catálogo de Google ahora ofrece capas desde Flash Lite hasta Omni, todas orientadas a tareas agentic para desarrolladores vía Gemini API y AI Studio.
+        </p>
+        <div class="card-footer">
+          <span class="card-tag tag-ai">Google · Multimodal · API</span>
+          <a href="https://whatllm.org/blog/new-ai-models-may-2026" target="_blank">WhatLLM.org</a>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="card">
+        <div class="card-header">
+          <h3>Paper arXiv: "Code as Agent Harness" — sistemas de agentes ejecutables y verificables</h3>
+        </div>
+        <p>
+          El paper <em>"Code as Agent Harness: Toward Executable, Verifiable, and Stateful Agent Systems"</em> (arXiv, 18 mayo) propone tratar el código como andamiaje de orquestación de agentes. El trabajo aborda uno de los desafíos centrales: hacer que los agentes de software sean deterministas, verificables y con estado persistente entre pasos, algo crítico para workflows de CI/CD y agentic coding.
+        </p>
+        <div class="card-footer">
+          <span class="card-tag tag-paper">arXiv · Agents · Framework</span>
+          <a href="https://arxiv.org/abs/2605.18747" target="_blank">arXiv 2605.18747</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECCIÓN 2: NEGOCIOS & INDUSTRIA -->
+    <section class="section-block">
+      <div class="section-title">💼 Negocios &amp; Industria — Inversiones, movimientos corporativos</div>
+
+      <!-- Card 6 — TOP -->
+      <article class="card top">
+        <div class="card-header">
+          <h3>Cursor busca $2B a valuación de $50B — el SaaS B2B de más rápido crecimiento de la historia</h3>
+          <span class="badge-top">🔥 Top</span>
+        </div>
+        <p>
+          El editor de código AI <strong>Cursor</strong> (Anysphere) está en conversaciones para levantar al menos $2B co-liderados por Andreessen Horowitz y Thrive Capital con Nvidia como co-inversor estratégico, a una valuación de ~$50B. La empresa pasó de $0 a <strong>$2B ARR en ~3 años</strong> — el ritmo más rápido en la historia del software B2B, superando a Slack, Zoom y Snowflake. Proyecta un ARR de $6B para finales de 2026.
+        </p>
+        <div class="card-footer">
+          <span class="card-tag tag-biz">Funding · AI IDE · a16z</span>
+          <a href="https://techcrunch.com/2026/04/17/sources-cursor-in-talks-to-raise-2b-at-50b-valuation-as-enterprise-growth-surges/" target="_blank">TechCrunch</a>
+        </div>
+      </article>
+
+      <!-- Card 7 -->
+      <article class="card">
+        <div class="card-header">
+          <h3>Meta lanza Muse Spark y duplica su capex en IA: $115–135B para 2026</h3>
+        </div>
+        <p>
+          Meta debutó <strong>Muse Spark</strong>, su nuevo modelo propietario liderado por Alexandr Wang (Meta Superintelligence Labs), con rendimiento comparable a Llama 4 mid-size usando un orden de magnitud menos cómputo. Paralelamente, la empresa confirmó un capex de IA de <strong>$115–135B para 2026</strong>, casi el doble del año anterior, con planes de $600B en data centers para 2028.
+        </p>
+        <div class="card-footer">
+          <span class="card-tag tag-biz">Meta · Capex · Proprietary AI</span>
+          <a href="https://www.cnbc.com/2026/04/08/meta-debuts-first-major-ai-model-since-14-billion-deal-to-bring-in-alexandr-wang.html" target="_blank">CNBC</a>
+        </div>
+      </article>
+
+      <!-- Card 8 -->
+      <article class="card">
+        <div class="card-header">
+          <h3>Google vs. OpenAI/Anthropic: la carrera por el agente de IA personal</h3>
+        </div>
+        <p>
+          Según Axios y The Decoder, Google y Meta aceleran el desarrollo de agentes personales de IA (<strong>Gemini Spark</strong> de Google puede ejecutar tareas en segundo plano en tus apps conectadas) mientras OpenAI y Anthropic consolidan su ventaja con Claude Code y ChatGPT como plataformas de referencia para developers. El 85% de los desarrolladores ya usa herramientas de IA, pero la confianza en su precisión cayó al 29%.
+        </p>
+        <div class="card-footer">
+          <span class="card-tag tag-biz">AI Agents · Competition · Enterprise</span>
+          <a href="https://www.axios.com/2026/05/21/google-ai-anthropic-openai-war" target="_blank">Axios</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECCIÓN 3: PARA PROFUNDIZAR -->
+    <section class="section-block">
+      <div class="deep-dive">
+        <div class="deep-dive-title">📚 Para profundizar</div>
+
+        <div class="deep-item">
+          <div class="deep-icon">📄</div>
+          <div class="deep-content">
+            <h4>Code as Agent Harness — arXiv 2605.18747</h4>
+            <p>Paper del 18 mayo sobre sistemas de agentes ejecutables, verificables y con estado. Propone usar el código como andamiaje de orquestación en lugar de prompts ad-hoc.</p>
+            <a href="https://arxiv.org/abs/2605.18747" target="_blank">arxiv.org/abs/2605.18747 ↗</a>
+          </div>
+        </div>
+
+        <div class="deep-item">
+          <div class="deep-icon">⚠️</div>
+          <div class="deep-content">
+            <h4>Constraint Decay: The Fragility of LLM Agents in Backend Code Generation — arXiv 2605.06445</h4>
+            <p>Análisis de cómo los agentes LLM pierden adherencia a restricciones y patrones de diseño en tareas largas de generación de código backend. Relevante para equipos que usan agentic coding en producción.</p>
+            <a href="https://arxiv.org/abs/2605.06445" target="_blank">arxiv.org/abs/2605.06445 ↗</a>
+          </div>
+        </div>
+
+        <div class="deep-item">
+          <div class="deep-icon">📊</div>
+          <div class="deep-content">
+            <h4>AI IDEs or Autonomous Agents? Measuring the Impact of Coding Agents — arXiv 2601.13597</h4>
+            <p>Estudio empírico que mide el impacto real de los coding agents vs AI IDEs en productividad de software. Documenta las diferencias entre herramientas de completado y agentes que planifican, ejecutan y corrigen errores de forma autónoma.</p>
+            <a href="https://arxiv.org/abs/2601.13597" target="_blank">arxiv.org/abs/2601.13597 ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>Generado automáticamente el <strong>24 de mayo de 2026</strong> · Fuentes: Anthropic Blog, Google Blog, TechCrunch, CNBC, Axios, arXiv, llm-stats.com</p>
+    </footer>
+
+  </div>
+</body>
+</html>
